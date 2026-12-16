@@ -2,6 +2,8 @@
 # Expense Tracker
 # Langauge : Python
 #========================================================
+import math
+
 expenses = []
 
 try:
@@ -33,9 +35,16 @@ while True:
     choice = input("Enter your choice: ")
 
     if choice == "1":
-        items = input("Enter the item name: ")
+        items = input("Enter the item name: ").strip()
+        if items == "":
+            print("Item name cannot be empty.")
+            continue
         try:
             amount = float(input("Enter the amount spent: "))
+            # float() also accepts "nan" and "inf", which are not real amounts
+            if math.isnan(amount) or math.isinf(amount):
+                print("Invalid input! Please enter a valid number for the amount.")
+                continue
             if amount < 0:
                 print("Amount cannot be negative. Please enter a valid amount.")
                 continue
