@@ -7,6 +7,9 @@ expenses = []
 try:
     with open("expenses.txt", "r") as file:
         for line in file:
+            # skip empty lines so they don't crash the program
+            if line.strip() == "":
+                continue
 # rsplit splits from the right side, and 1 means split only once,
 # so a name with a dash like phone-case-100 becomes ("phone-case", "100")
             # split would split from the left side and give ("phone", "case-100")
@@ -26,6 +29,7 @@ while True:
     print("2. View Expenses")
     print("3. Total Expenses")
     print("4. Clear Expenses")
+    print("5. Exit")
     choice = input("Enter your choice: ")
 
     if choice == "1":
@@ -64,6 +68,10 @@ while True:
             print("All expenses cleared.")
             with open("expenses.txt", "w") as file:
               file.write("")
+
+    elif choice == "5":
+        print("Goodbye!")
+        break
 
     else:
             print("Invalid choice. Please try again.")
