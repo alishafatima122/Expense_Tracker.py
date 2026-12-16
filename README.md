@@ -22,7 +22,7 @@ A beginner-friendly Python application that helps users keep track of their dail
 2. Download or clone this repository.
 3. Run the file:
 
-python expense_tracker.py
+python Expense_tracker.py
 
 ## Technologies Used
 
