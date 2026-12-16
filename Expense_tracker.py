@@ -15,8 +15,15 @@ try:
 # rsplit splits from the right side, and 1 means split only once,
 # so a name with a dash like phone-case-100 becomes ("phone-case", "100")
             # split would split from the left side and give ("phone", "case-100")
-            item, amount = line.strip().rsplit("-", 1)
-            expenses.append((item, float(amount)))
+            # a broken line (for example typed into the file by hand) is skipped instead of crashing
+            try:
+                item, amount = line.strip().rsplit("-", 1)
+                amount = float(amount)
+                if math.isnan(amount) or math.isinf(amount):
+                    continue
+                expenses.append((item, amount))
+            except ValueError:
+                continue
 except FileNotFoundError:
     pass
 
@@ -47,6 +54,10 @@ while True:
                 continue
             if amount < 0:
                 print("Amount cannot be negative. Please enter a valid amount.")
+                continue
+            # a very big amount can make the total too large to show (inf)
+            if math.isinf(sum(a for _, a in expenses) + amount):
+                print("Amount is too large. Please enter a smaller amount.")
                 continue
             expenses.append((items, amount))
 
