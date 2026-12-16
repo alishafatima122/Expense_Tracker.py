@@ -7,11 +7,10 @@ expenses = []
 try:
     with open("expenses.txt", "r") as file:
         for line in file:
-# split is used to split while 1 shows that if already a value contians more,
-#  like phone-case-100 soo it will deal with it 
-            # rsplit is used to split from right side
-            # split is used to split from left side
-            item, amount = line.strip().split("-", 1)
+# rsplit splits from the right side, and 1 means split only once,
+# so a name with a dash like phone-case-100 becomes ("phone-case", "100")
+            # split would split from the left side and give ("phone", "case-100")
+            item, amount = line.strip().rsplit("-", 1)
             expenses.append((item, float(amount)))
 except FileNotFoundError:
     pass
